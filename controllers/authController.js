@@ -17,7 +17,7 @@ const register = async (req, res, next) => {
     if (debugBody.password) debugBody.password = '***';
     if (debugBody.data?.password) debugBody.data.password = '***';
     if (debugBody.user?.password) debugBody.user.password = '***';
-    console.log('[REGISTER] Content-Type:', contentType, '| Body reçu:', JSON.stringify(debugBody));
+    console.log('[REGISTER] Content-Type:', contentType, '| Body reçu:', JSON.stringify(debugBody),);
 
     const data = body.data || body.user || body;
     const email = data.email;
@@ -143,7 +143,10 @@ const register = async (req, res, next) => {
     });
   } catch (err) {
     next(err);
+    console.log('[REGISTER] Erreur:', err);
   }
+  console.log('ok');
+  
 };
 
 const login = async (req, res, next) => {
@@ -254,6 +257,7 @@ const me = async (req, res, next) => {
     res.json({ ok: true, user: utilisateur });
   } catch (err) {
     next(err);
+    console.log('[ME] Erreur:', err);
   }
 };
 
